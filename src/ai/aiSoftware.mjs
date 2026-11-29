@@ -3903,7 +3903,7 @@ export const AiScriptStart = async () => {
         };
 
         // Install scripts
-        client.install(tinyAiScript);
+        client.install();
 
         // The client gave up: the only way out is a new round of attempts.
         connectionNotice.retry.on('click', () => {
