@@ -37,6 +37,8 @@ interface DiceRollEventData {
   id: string | null;
   /** Roll date. */
   date: Date | null;
+  /** Why the dice were rolled. Empty when no reason was given. */
+  observation?: string;
   /** Original expression, when the roll was edited. */
   original?: unknown;
   /** Modifier index, when the roll was edited. */

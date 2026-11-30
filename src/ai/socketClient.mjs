@@ -2077,6 +2077,9 @@ class TinyClientIo extends EventEmitter {
         if (typeof result.userId === 'string') data.userId = result.userId;
         if (typeof result.canZero === 'boolean') data.canZero = result.canZero;
 
+        // Reason of the roll, shown next to the animation.
+        data.observation = typeof result.observation === 'string' ? result.observation : '';
+
         // Results
         if (
           Array.isArray(result.results) &&

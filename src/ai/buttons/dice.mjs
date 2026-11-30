@@ -268,7 +268,7 @@ export const createDiceSpecialHtml = (data) => {
       date ? TinyHtml.createFrom('h5').setText(formatDate24h(date)) : null,
     ),
     observation.length > 0
-      ? TinyHtml.createFrom('div', { class: 'alert alert-primary py-1 px-2 small' }).setText(
+      ? TinyHtml.createFrom('div', { class: 'alert alert-primary py-1 px-2 small text-center' }).setText(
           observation,
         )
       : null,
