@@ -2403,11 +2403,13 @@ export const AiScriptStart = async () => {
   contentEnabler.setMsgInput(msgInput);
 
   // TITLE: Typing indicator
-  // The notice lives right above the composer and is the only thing the room
-  // sees while someone else types. It is purely cosmetic: the server never
-  // stores it, so it disappears on its own when the events stop.
+  //
+  // The notice is absolutely positioned above the composer on purpose. The
+  // composer is the last row of a flex column, so a notice in the normal flow
+  // would push the input down every time somebody starts typing.
   const typingNotice = TinyHtml.createFrom('div', {
-    class: 'small text-muted px-3 pb-1 d-none',
+    class: 'small text-muted px-3 text-truncate position-absolute w-100 d-none',
+    style: 'bottom: 100%; left: 0; pointer-events: none; z-index: 2;',
   });
 
   /** @type {Map<string, { nickname: string, timer: ReturnType<typeof setTimeout> }>} */
@@ -3379,10 +3381,12 @@ export const AiScriptStart = async () => {
   };
 
   // The typing notice is a sibling of the composer: a read-only guest cannot
-  // type, but must still see who is typing.
+  // type, but must still see who is typing. The wrapper is the positioning
+  // context of the notice, which is rendered on top of the composer instead of
+  // inside the flex flow.
   const textInputWrapper = TinyHtml.createFrom('div', {
-    class: 'px-3 d-inline-block w-100',
-  }).append(textInputContainer);
+    class: 'px-3 d-inline-block w-100 position-relative',
+  }).append(typingNotice, textInputContainer);
 
   // The room notice, the composer and the "leave room" button are three views of
   // the same state, so they are always rendered from a single place. Updating
@@ -3435,9 +3439,6 @@ export const AiScriptStart = async () => {
 
         // No room selected
         noRoomNotice,
-
-        // Someone in the room is typing
-        typingNotice,
 
         // Input Area
         textInputWrapper,
