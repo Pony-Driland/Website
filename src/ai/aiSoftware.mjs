@@ -2407,10 +2407,21 @@ export const AiScriptStart = async () => {
   // The notice is absolutely positioned above the composer on purpose. The
   // composer is the last row of a flex column, so a notice in the normal flow
   // would push the input down every time somebody starts typing.
+  const typingNoticeText = TinyHtml.createFrom('span');
+
+  // The three dots are real elements so the CSS can animate each one with a
+  // different delay. A plain "..." string can not be animated.
+  const typingNoticeDots = TinyHtml.createFrom('span', {
+    class: 'ai-typing-dots',
+    'aria-hidden': 'true',
+  }).append(TinyHtml.createFrom('span'), TinyHtml.createFrom('span'), TinyHtml.createFrom('span'));
+
   const typingNotice = TinyHtml.createFrom('div', {
-    class: 'small text-muted px-3 text-truncate position-absolute w-100 d-none',
+    class: 'ai-typing-notice small text-muted px-3 text-truncate position-absolute w-100 d-none',
     style: 'bottom: 100%; left: 0; pointer-events: none; z-index: 2;',
-  });
+    role: 'status',
+    'aria-live': 'polite',
+  }).append(typingNoticeText, typingNoticeDots);
 
   /** @type {Map<string, { nickname: string, timer: ReturnType<typeof setTimeout> }>} */
   const typingUsers = new Map();
@@ -2418,17 +2429,30 @@ export const AiScriptStart = async () => {
   /** How long a single "is typing" notification is displayed. */
   const TYPING_TIMEOUT = 4000;
 
+  /**
+   * How many names are spelled out before the notice is summarized.
+   *
+   * A room with a dozen people typing would otherwise push a wall of names
+   * into a single line, so from this amount on the notice simply says that
+   * several people are typing.
+   */
+  const TYPING_MAX_NAMES = 3;
+
   /** Renders the typing notice from the current map. */
   const renderTypingNotice = () => {
     const names = [...typingUsers.values()].map((item) => item.nickname);
     typingNotice.toggleClass('d-none', names.length < 1);
-    if (names.length < 1) return typingNotice.setText('');
+    if (names.length < 1) return typingNoticeText.setText('');
 
-    if (names.length === 1) return typingNotice.setText(`${names[0]} is typing...`);
+    if (names.length === 1) return typingNoticeText.setText(`${names[0]} is typing`);
     if (names.length === 2)
-      return typingNotice.setText(`${names[0]} and ${names[1]} are typing...`);
+      return typingNoticeText.setText(`${names[0]} and ${names[1]} are typing`);
+    if (names.length <= TYPING_MAX_NAMES)
+      return typingNoticeText.setText(
+        `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]} are typing`,
+      );
 
-    return typingNotice.setText(`${names.length} people are typing...`);
+    return typingNoticeText.setText('Several people are typing');
   };
 
   /**

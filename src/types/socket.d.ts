@@ -297,6 +297,13 @@ interface DiceHistoryEntry {
   results: DiceRollResult[];
   /** Modifiers applied to the roll. */
   modifiers?: DiceRollModifier[];
+  /**
+   * Why the dice were rolled.
+   *
+   * Optional and free text. An empty string (the server default) means that no
+   * reason was given.
+   */
+  observation?: string;
   /** Whether the dice may roll a zero. */
   canZero?: boolean;
   /** Skin applied to the roll. */
