@@ -904,6 +904,21 @@ class TinyClientIo extends EventEmitter {
   }
 
   /**
+   * On user typing
+   * @param {SocketListener} callback
+   */
+  onUserTyping(callback) {
+    this.#socketOn('user-typing', callback);
+  }
+
+  /**
+   * @param {SocketListener} callback
+   */
+  offUserTyping(callback) {
+    this.#socketOff('user-typing', callback);
+  }
+
+  /**
    * On server ratelimit load
    * @param {SocketListener} callback
    */
@@ -1980,13 +1995,27 @@ class TinyClientIo extends EventEmitter {
    * @param {boolean} canZero
    * @param {DiceRollModifier[]} modifiers
    */
-  rollDice(dice = [], canZero = false, modifiers = []) {
+  rollDice(dice = [], canZero = false, modifiers = [], observation = '') {
     return this.#socketEmitApi('roll-dice', {
       roomId: this.#cfg.roomId,
       canZero,
       dice,
       modifiers,
+      observation,
     });
+  }
+
+  /**
+   * Tells the room that this account is typing a message.
+   *
+   * The notification is stateless: nothing is stored and the room simply
+   * forwards it to the other members, so a client that stops sending it can
+   * never leave a stuck "is typing" badge behind.
+   *
+   * @returns {Promise<SocketAck>}
+   */
+  sendTyping() {
+    return this.#socketEmitApi('typing', { roomId: this.#cfg.roomId });
   }
 
   getSocket() {
@@ -2196,6 +2225,14 @@ class TinyClientIo extends EventEmitter {
       if (this.checkRoomId(result)) {
         this.emit('newMessage', result);
         console.log('[socket-io] [message-add]', result);
+      }
+    });
+
+    // Someone in the room is typing
+    this.onUserTyping((result) => {
+      if (this.checkRoomId(result) && typeof result.userId === 'string') {
+        this.emit('userTyping', result);
+        console.log('[socket-io] [user-typing]', result.userId);
       }
     });
 

@@ -2402,6 +2402,73 @@ export const AiScriptStart = async () => {
   );
   contentEnabler.setMsgInput(msgInput);
 
+  // TITLE: Typing indicator
+  // The notice lives right above the composer and is the only thing the room
+  // sees while someone else types. It is purely cosmetic: the server never
+  // stores it, so it disappears on its own when the events stop.
+  const typingNotice = TinyHtml.createFrom('div', {
+    class: 'small text-muted px-3 pb-1 d-none',
+  });
+
+  /** @type {Map<string, { nickname: string, timer: ReturnType<typeof setTimeout> }>} */
+  const typingUsers = new Map();
+
+  /** How long a single "is typing" notification is displayed. */
+  const TYPING_TIMEOUT = 4000;
+
+  /** Renders the typing notice from the current map. */
+  const renderTypingNotice = () => {
+    const names = [...typingUsers.values()].map((item) => item.nickname);
+    typingNotice.toggleClass('d-none', names.length < 1);
+    if (names.length < 1) return typingNotice.setText('');
+
+    if (names.length === 1) return typingNotice.setText(`${names[0]} is typing...`);
+    if (names.length === 2)
+      return typingNotice.setText(`${names[0]} and ${names[1]} are typing...`);
+
+    return typingNotice.setText(`${names.length} people are typing...`);
+  };
+
+  /**
+   * Marks an account as typing for a few seconds.
+   *
+   * @param {string} userId - Account that is typing.
+   * @param {string} nickname - Name shown in the notice.
+   * @returns {void}
+   */
+  const markTyping = (userId, nickname) => {
+    const current = typingUsers.get(userId);
+    if (current) clearTimeout(current.timer);
+
+    const timer = setTimeout(() => {
+      typingUsers.delete(userId);
+      renderTypingNotice();
+    }, TYPING_TIMEOUT);
+
+    typingUsers.set(userId, { nickname, timer });
+    renderTypingNotice();
+  };
+
+  // Throttle of the outgoing notification. The room only needs to know that
+  // the reader is typing, not every single keystroke.
+  let lastTypingSent = 0;
+  const TYPING_THROTTLE = 2000;
+
+  /** Tells the room that this account is typing, at most once per window. */
+  const notifyTyping = () => {
+    if (!isOnline()) return;
+    const now = Date.now();
+    if (now - lastTypingSent < TYPING_THROTTLE) return;
+    lastTypingSent = now;
+    getClient()
+      .sendTyping()
+      .catch(() => undefined);
+  };
+
+  msgInput.on('input', () => {
+    if (String(msgInput.val() ?? '').trim().length > 0) notifyTyping();
+  });
+
   // Submit
   const msgSubmit = tinyLib.bs.button('primary input-group-text-dark').setText('Send');
   const aiSubmit = tinyLib.bs.button('primary input-group-text-dark').setText('AI');
@@ -3311,6 +3378,8 @@ export const AiScriptStart = async () => {
     connectionNotice.retry.toggleClass('d-none', !isError);
   };
 
+  // The typing notice is a sibling of the composer: a read-only guest cannot
+  // type, but must still see who is typing.
   const textInputWrapper = TinyHtml.createFrom('div', {
     class: 'px-3 d-inline-block w-100',
   }).append(textInputContainer);
@@ -3366,6 +3435,9 @@ export const AiScriptStart = async () => {
 
         // No room selected
         noRoomNotice,
+
+        // Someone in the room is typing
+        typingNotice,
 
         // Input Area
         textInputWrapper,
@@ -4634,6 +4706,13 @@ export const AiScriptStart = async () => {
 
           if (isWindowHidden()) tinyNotification.send('User', { body: text });
           else tinyToast.show(text);
+        });
+
+        // Someone in the room is typing
+        client.on('userTyping', (data) => {
+          if (data.userId === client.getUserId()) return;
+          const nickname = data.nickname || client.getUsers()[data.userId]?.nickname || data.userId;
+          markTyping(data.userId, nickname);
         });
 
         // Dice roll

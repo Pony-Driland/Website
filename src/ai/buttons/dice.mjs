@@ -258,11 +258,20 @@ export const createDiceSpecialHtml = (data) => {
     return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
   }
 
+  // The observation is the reason typed by the player. It is optional, so an
+  // empty string (the default) simply renders nothing.
+  const observation = typeof data.observation === 'string' ? data.observation.trim() : '';
+
   $root.append(
     TinyHtml.createFrom('center', { class: 'fw-bold mb-2' }).append(
       TinyHtml.createFrom('h3').setText(user?.nickname ?? data.userId),
       date ? TinyHtml.createFrom('h5').setText(formatDate24h(date)) : null,
     ),
+    observation.length > 0
+      ? TinyHtml.createFrom('div', { class: 'alert alert-secondary py-1 px-2 small' }).setText(
+          observation,
+        )
+      : null,
     viewer.element,
     $totalBase,
   );
@@ -391,7 +400,20 @@ export const openTinyDices = () => {
         ),
     );
 
-  $formRow.append($perDieCol);
+  // Optional reason of the roll, stored with the result.
+  const $observationInput = TinyHtml.createFrom('input').addClass('form-control').setAttr({
+    type: 'text',
+    id: 'tiny-dice_observation',
+    placeholder: 'Why are you rolling? (optional)',
+    maxlength: '200',
+  });
+
+  $formRow.append(
+    $perDieCol,
+    TinyHtml.createFrom('div')
+      .addClass('col-md-12')
+      .append(genLabel('observation', 'Observation'), $observationInput),
+  );
 
   // Roll button
   const $rollButton = tinyLib.bs.button('primary w-100 mb-4 mt-2').setText('Roll Dice');
@@ -517,7 +539,12 @@ export const openTinyDices = () => {
 
       // Get result
       $rollButton.addProp('disabled').addClass('disabled');
-      const result = await client.rollDice(sides, canZero, parsedPerDie.modifiers);
+      const result = await client.rollDice(
+        sides,
+        canZero,
+        parsedPerDie.modifiers,
+        String($observationInput.val() ?? '').trim(),
+      );
       $idBase.setText(result.id);
       $rollButton.removeProp('disabled').removeClass('disabled');
 
