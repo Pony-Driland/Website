@@ -3252,10 +3252,10 @@ events@^3.3.0:
   resolved "https://registry.yarnpkg.com/events/-/events-3.3.0.tgz#31a95ad0a924e2d2c419a813aeb2c4e878ea7400"
   integrity sha512-mQw+2fkQbALzQ7V0MY0IqdnXNOeTtP4r0lN9z7AAawCXgqea7bDii20AYrIBrFd/Hx0M2Ocz6S111CaFkUcb0Q==
 
-exifreader@^4.54.0:
-  version "4.54.0"
-  resolved "https://registry.yarnpkg.com/exifreader/-/exifreader-4.54.0.tgz#89dae9e91978a53b64a3200b36517c918315c3bb"
-  integrity sha512-7mJXhbDMwLnuRtBaId8dIR5S8Hhvz3R1Qjvo3MIXtwFGRr+vbYdVVjbyfQ5F1FsBKVjog6aKx+hcf8yqNHxJUg==
+exifreader@^4.56.0:
+  version "4.56.0"
+  resolved "https://registry.yarnpkg.com/exifreader/-/exifreader-4.56.0.tgz#4b3b00e79d9e1e6a5b19eca9ff3864695c6b9aea"
+  integrity sha512-RRj73ODOn9GnJmE0DSU0kYE+7IfInS+fMFlh9GDN8Zs5DXBaR7XE6ShG1ItM6XtaiWZI5MvEAHZPRFEvDUMo7A==
   optionalDependencies:
     "@xmldom/xmldom" "^0.9.12"
 
