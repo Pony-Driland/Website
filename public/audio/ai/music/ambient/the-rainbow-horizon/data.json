@@ -1,0 +1,17 @@
+{
+    "title": "The Rainbow Horizon",
+    "format": ["mp3"],
+    "file": "the-rainbow-horizon",
+    "generators_used": ["suno"],
+    "bpm": [104],
+    "suno_start": "00:00.011",
+    "creation_date": 0,
+    "production_steps": [
+        {
+            "id": "suno_v6",
+            "instrument_prompt": "Minimalist dark ambient, granular synth textures, distorted static noise, heartbeat rhythm, low-pass filter, hauntingly quiet, building suspense, music box"
+        }
+    ],
+    "beta": true,
+    "reference_songs": ["rain-is-looking-at-you"]
+}
