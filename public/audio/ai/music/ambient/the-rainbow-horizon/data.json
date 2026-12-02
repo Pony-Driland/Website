@@ -5,7 +5,7 @@
     "generators_used": ["suno"],
     "bpm": [104],
     "suno_start": "00:00.011",
-    "creation_date": 0,
+    "creation_date": 1796201323000,
     "production_steps": [
         {
             "id": "suno_v6",
