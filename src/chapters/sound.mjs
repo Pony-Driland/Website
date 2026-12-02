@@ -207,6 +207,7 @@ storyCfg.playlist = {
     { id: '1nBatlpsVj0', type: 'youtube' },
     { id: 'g7x-VUGjnc8', type: 'youtube' },
     { id: 'bE__iQGLxyc', type: 'youtube' },
+    { id: 'ai/music/ambient/the-rainbow-horizon', type: 'audio-file' },
   ],
 
   'vinny-rainbow-queen-ivy': [
