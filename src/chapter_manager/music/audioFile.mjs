@@ -21,6 +21,7 @@
  */
 
 import { fetchYouTubeOEmbed } from 'tiny-essentials/basics/media/youtube';
+import { isValidObj } from 'tiny-essentials/basics/objChecker';
 import { console } from '../../dev.mjs';
 import musicMetadata from './musicMetadata.mjs';
 
@@ -261,7 +262,7 @@ const matchesSpec = (value, spec) => {
   }
 
   if (spec !== null && typeof spec === 'object') {
-    return typeof value === 'object' && value !== null && !Array.isArray(value);
+    return isValidObj(value);
   }
 
   // `"string|string[]"` accepts both shapes.
