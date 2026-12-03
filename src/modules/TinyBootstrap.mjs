@@ -120,7 +120,9 @@ export const Dropdown = createComponent('Dropdown', BsDropdown, 'BootstrapDropdo
  * @param {boolean} [autoStart=false] - Whether the offcanvas should be shown immediately after initialization.
  * @returns {BsOffcanvas} The initialized Bootstrap Offcanvas instance.
  */
-export const Offcanvas = createComponent('Offcanvas', BsOffcanvas, 'BootstrapOffcanvas', { autoStart: true });
+export const Offcanvas = createComponent('Offcanvas', BsOffcanvas, 'BootstrapOffcanvas', {
+  autoStart: true,
+});
 
 /**
  * Initializes and returns a Bootstrap Popover instance bound to a TinyHtml element.

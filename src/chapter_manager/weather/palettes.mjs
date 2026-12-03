@@ -11,16 +11,16 @@
  * @module chapter_manager/weather/palettes
  */
 
+import TinyColorConverter from 'tiny-essentials/libs/color/TinyColorConverter';
+
 /**
  * Converts `#rrggbb` into a normalized RGB tuple.
  *
  * @param {string} hex - Color in the `#rrggbb` format.
  * @returns {[number, number, number]} Normalized color.
  */
-export const hex = (hex) => {
-  const int = parseInt(hex.replace('#', ''), 16);
-  return [((int >> 16) & 255) / 255, ((int >> 8) & 255) / 255, (int & 255) / 255];
-};
+export const hex = (hex) =>
+  /** @type {[number, number, number]} */ (TinyColorConverter.hexToRgb(hex).map((c) => c / 255));
 
 /**
  * Sky gradient and lighting for each day/night cycle key.
