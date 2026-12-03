@@ -1,6 +1,5 @@
 import objHash from 'object-hash';
 import { toTitleCase } from 'tiny-essentials/basics/text';
-import { countObj } from 'tiny-essentials/basics/objChecker';
 import TinyHtml from 'tiny-essentials/libs/html/TinyHtml';
 import TinyHtmlElems from 'tiny-essentials/libs/html/TinyHtmlElems';
 import TinyArrayPaginator from 'tiny-essentials/libs/array/TinyArrayPaginator';
@@ -327,7 +326,7 @@ export const openChapterMenu = (params = {}) => {
       loaderScreen.start(`Loading audio data...`);
 
       if (!storyData.sfx) storyData.sfx = {};
-      const countAudioTotal = countObj(storyCfg.sfx);
+      const countAudioTotal = Object.keys(storyCfg.sfx).length;
       let countAudio = 0;
       for (const item in storyCfg.sfx) {
         countAudio++;
