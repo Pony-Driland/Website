@@ -1,11 +1,11 @@
 {
-  "savedBy": "0.25.1",
+  "savedBy": "0.26.0",
   "activeComp": 1,
   "openComps": [
     1
   ],
   "compTimes": {
-    "1": 5763453696000
+    "1": 4805703302400
   },
   "schema": 2,
   "settings": {
@@ -4600,7 +4600,8 @@
             "shown_dims": 0,
             "static_only": false
           }
-        }
+        },
+        "resolution": "Half"
       }
     },
     "2": {
