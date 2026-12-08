@@ -893,10 +893,10 @@
     "@babel/types" "^8.0.0"
     esutils "^2.0.2"
 
-"@babel/register@^8.1.2":
-  version "8.1.2"
-  resolved "https://registry.yarnpkg.com/@babel/register/-/register-8.1.2.tgz#cef25f06f1d2fc5081743488c5cfa37f94bf5d7f"
-  integrity sha512-ZzLJg0RjvqcKHsnaFRVa7FDENGRXINoHtC9vT0XG8FpuOW+Jb/L/sMLXKiIzjN8wD4gL6ui6hUWuDderLyJH6Q==
+"@babel/register@^8.1.2", "@babel/register@^8.1.5":
+  version "8.1.5"
+  resolved "https://registry.yarnpkg.com/@babel/register/-/register-8.1.5.tgz#d64b8787000529461a6d991e02e000ee509fd084"
+  integrity sha512-2lwga+SjKNhBB5OmstBglN/DeNGSbguUaGo4Nx5uXevy8zy3u8rdEu9/CWOyyLvKHTRTrI07J6AIGnGXfF3kmg==
   dependencies:
     "@cspotcode/source-map-support" "^0.8.1"
     cacache "20.0.3"
