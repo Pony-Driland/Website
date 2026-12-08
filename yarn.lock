@@ -319,12 +319,12 @@
     "@babel/template" "^8.1.2"
     "@babel/types" "^8.1.3"
 
-"@babel/node@^8.1.2":
-  version "8.1.2"
-  resolved "https://registry.yarnpkg.com/@babel/node/-/node-8.1.2.tgz#a21f8ed86871bd8df2932d0009805b0e385f080e"
-  integrity sha512-n6M6iW/90SfMNHm3MlqdDu2IfL7Mv/MVZvTmTn0v6878YgcuNKQtTNzCTwPCsl7YzrPU7wCvdkJoKAzX6dlGXA==
+"@babel/node@^8.1.5":
+  version "8.1.5"
+  resolved "https://registry.yarnpkg.com/@babel/node/-/node-8.1.5.tgz#3e31e46c1ed53c8e41647f4c93addeee4d33a88d"
+  integrity sha512-819SHvjUdx/R0g1mtT5KdEZu0R+MsAcrMEDAkkhjaBKlsAtuY+IgGdR6fJv9GOh7ysqf7gUt8QvTIXVEi01b3A==
   dependencies:
-    "@babel/register" "^8.1.2"
+    "@babel/register" "^8.1.5"
     commander "^14.0.2"
     core-js "^3.48.0"
     v8flags "^4.0.1"
@@ -893,10 +893,10 @@
     "@babel/types" "^8.0.0"
     esutils "^2.0.2"
 
-"@babel/register@^8.1.2":
-  version "8.1.2"
-  resolved "https://registry.yarnpkg.com/@babel/register/-/register-8.1.2.tgz#cef25f06f1d2fc5081743488c5cfa37f94bf5d7f"
-  integrity sha512-ZzLJg0RjvqcKHsnaFRVa7FDENGRXINoHtC9vT0XG8FpuOW+Jb/L/sMLXKiIzjN8wD4gL6ui6hUWuDderLyJH6Q==
+"@babel/register@^8.1.2", "@babel/register@^8.1.5":
+  version "8.1.5"
+  resolved "https://registry.yarnpkg.com/@babel/register/-/register-8.1.5.tgz#d64b8787000529461a6d991e02e000ee509fd084"
+  integrity sha512-2lwga+SjKNhBB5OmstBglN/DeNGSbguUaGo4Nx5uXevy8zy3u8rdEu9/CWOyyLvKHTRTrI07J6AIGnGXfF3kmg==
   dependencies:
     "@cspotcode/source-map-support" "^0.8.1"
     cacache "20.0.3"
