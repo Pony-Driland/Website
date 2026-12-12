@@ -1,0 +1,16 @@
+{
+    "title": "the-last-map",
+    "file": "the-last-map.mp3",
+    "creation_date": 1797108105000,
+    "generators_used": ["suno"],
+    "bpm": [120, 112],
+    "suno_start": "00:00.127",
+    "production_steps": [
+        {
+            "id": "suno_v6",
+            "audio_influence": 0.65,
+            "instrument_prompt": "bleak snowstorm ambient, lost explorer theme, sorrowful piano, distant music box, ethereal shivering strings, emotional buildup, hopeless adventure, freezing atmosphere, dark academia, lonely"
+        }
+    ],
+    "reference_songs": ["distant-dream"]
+}
