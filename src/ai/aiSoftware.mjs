@@ -4011,11 +4011,14 @@ export const AiScriptStart = async () => {
         });
 
         // Socket.IO retries on its own, but the reader has to know that the
-        // page did not freeze while it happens.
+        // page did not freeze while it happens. The library counts the
+        // reconnections from zero, so the notice adds the one that is about to
+        // run to stay in sync with the chat log.
         client.on('reconnectAttempt', (attempt) => {
+          const current = Math.min(attempt + 1, MAX_CONNECT_ATTEMPTS);
           setConnectionNotice(
             'connecting',
-            `Reconnecting to the server... (${attempt}/${MAX_CONNECT_ATTEMPTS})`,
+            `Reconnecting to the server... (${current}/${MAX_CONNECT_ATTEMPTS})`,
           );
         });
 

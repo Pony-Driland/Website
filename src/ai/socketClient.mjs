@@ -7,11 +7,11 @@ import { console, isDev } from '../dev.mjs';
 /** @typedef {{ error: boolean; msg: string; code: number; }} SocketError */
 
 /**
- * How many times the client tries to reach the server before giving up.
+ * Total number of handshakes tried before giving up, the first one included.
  *
- * The page already spends one attempt while it boots, so three reconnections
- * are enough to survive a flaky network without keeping the reader waiting
- * forever in front of an empty room.
+ * This is the number the reader sees in the chat log, so it counts the very
+ * first connection too. Socket.IO budgets reconnections separately, which is
+ * why the value handed to the library is `MAX_CONNECT_ATTEMPTS - 1`.
  *
  * @type {number}
  */
@@ -144,9 +144,21 @@ class TinyClientIo extends EventEmitter {
     super();
     this.#cfg = cfg;
 
+    // `reconnectionAttempts` only budgets the *re*connections: the very first
+    // handshake is not part of it. Handing the full `MAX_CONNECT_ATTEMPTS` to
+    // the library is what produced one attempt more than the counter showed
+    // (the infamous "4/3"), so the initial handshake is discounted here.
+    //
+    // `0` has to be expressed with `reconnection: false`, because the library
+    // reads the option as `opts.reconnectionAttempts || Infinity`.
+    const reconnectionAttempts = Math.max(0, MAX_CONNECT_ATTEMPTS - 1);
+
     this.socket =
       typeof cfg.ip === 'string' && cfg.ip.length > 0
-        ? Io(cfg.ip, { reconnectionAttempts: MAX_CONNECT_ATTEMPTS })
+        ? Io(cfg.ip, {
+            reconnection: reconnectionAttempts > 0,
+            reconnectionAttempts,
+          })
         : null;
 
     this.resetData();
