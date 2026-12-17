@@ -37,7 +37,7 @@ http.freeMode(path.join(__dirname, '../../public'));
 
 (async () => {
   // Start esbuild in watch mode (rebuilds automatically on file changes)
-  await watchWebsite();
+  await watchWebsite(true);
   await tiny.ctx?.watch(); // begin watching for changes
   // Start HTTP server
   http.getServer().listen(port, () => {

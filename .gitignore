@@ -14,8 +14,12 @@ lerna-debug.log*
 
 *.kra~
 *-autosave.kra
+
+# More files
+
 /temp/*
 
+src/files/musicMap.mjs
 ponydriland_tiny_chat
 tiny-chat_data
 tiny-chat_proxy

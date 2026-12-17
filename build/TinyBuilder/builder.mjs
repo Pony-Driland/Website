@@ -179,16 +179,83 @@ export const firstWebBuild = async () => {
 
 /**
  * Run a full website build (clean, preprocess, and then esbuild).
+ * @param {boolean} [triggerExtraBuild=false] If true, also runs music map generation.
  */
-export async function buildWebsite() {
+export async function buildWebsite(triggerExtraBuild = false) {
   await firstWebBuild();
+  if (triggerExtraBuild) {
+    console.log('🔄 Triggering extra build steps...');
+    try {
+      await run('node ./build/generate-music-map.mjs');
+    } catch (e) {
+      console.error('❌ Failed to regenerate music map:', e.message);
+    }
+  }
   await tiny.build();
   console.log('✨ Build finished successfully!');
 }
 
 /**
  * Setup esbuild in watch mode, so changes are rebuilt automatically.
+ * @param {boolean} [isDev=false] Whether to enable additional watchers.
  */
-export async function watchWebsite() {
+export async function watchWebsite(isDev = false) {
+  if (isDev) {
+    setupDevWatchers();
+  }
   await tiny.start(firstWebBuild);
+}
+
+/**
+ * Watches for changes in music and version files during development.
+ * @param {Function} callback - Function to call when a change is detected.
+ */
+function setupDevWatchers() {
+  const debounceMap = new Map();
+  const debounce = (key, fn) => {
+    if (debounceMap.has(key)) clearTimeout(debounceMap.get(key));
+    debounceMap.set(key, setTimeout(() => fn(), 500));
+  };
+
+  // Paths to watch
+  const musicDirs = [
+    path.join(__dirname, '../../public/audio/ai/music'),
+    path.join(__dirname, '../../public/audio/jasmindreasond/music')
+  ];
+  const versionFile = path.join(__dirname, '../../build/version/version.json');
+
+  // Recursive watcher helper
+  const watchDirRecursive = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    fs.readdirSync(dir).forEach(entry => {
+      const fullPath = path.join(dir, entry);
+      try {
+        if (fs.statSync(fullPath).isDirectory()) {
+          watchDirRecursive(fullPath);
+        } else if (fullPath.endsWith('.json')) {
+          fs.watch(fullPath, (event) => {
+            if (event === 'change') {
+              console.log(`🎵 Music file changed: ${path.basename(fullPath)}`);
+              debounce('music', () => buildWebsite(true));
+            }
+          });
+        }
+      } catch (e) {}
+    });
+  };
+
+  // Watch music directories
+  musicDirs.forEach(watchDirRecursive);
+
+  // Watch version file
+  if (fs.existsSync(versionFile)) {
+    fs.watch(versionFile, (event) => {
+      if (event === 'change') {
+        console.log(`📄 Version file changed: ${path.basename(versionFile)}`);
+        debounce('version', () => buildWebsite());
+      }
+    });
+  }
+
+  console.log('👀 Development watchers active (music & version)');
 }
