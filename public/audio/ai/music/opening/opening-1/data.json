@@ -1,0 +1,19 @@
+{
+    "title": "Pony Driland - Opening 1",
+    "format": ["mp3"],
+    "file": "pony-driland-opening-1",
+    "generators_used": ["suno"],
+    "bpm": [],
+    "suno_start": "",
+    "creation_date": 0,
+    "production_steps": [
+        {
+            "id": "suno_v6",
+            "weirdness": 0,
+            "style_influence": 0.75,
+            "audio_influence": 1,
+            "instrument_prompt": "J-Rock orchestral metal: music-box notes over an ominous low drone and creeping strings, chugging low-tuned guitars, rapid staccato violin and cello, deep taiko drums, metallic impacts, pipe organ, atmospheric synths and occasional gothic chimes; instrumental, fast-paced high-intensity drive; cinematic production building to a sustained orchestral swell"
+        }
+    ],
+    "reference_songs": ["jasmindreasond/play-again"]
+}
